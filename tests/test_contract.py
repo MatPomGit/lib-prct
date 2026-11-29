@@ -34,8 +34,17 @@ class ContractTests(unittest.TestCase):
     def test_release_is_closed_by_default(self):
         errors = check(self.repo, "release")
         self.assertIn("GATE BLOCKED: tests_executed", errors)
-        self.assertIn("LICENSE: placeholder has not been replaced", errors)
+        self.assertNotIn("LICENSE: placeholder has not been replaced", errors)
+        (self.repo / "LICENSE").write_text("LICENSE UNDECIDED")
+        self.assertIn("LICENSE: placeholder has not been replaced", check(self.repo, "release"))
         self.assertIn("MISSING RELEASE ARTIFACT", errors)
+
+    def test_package_version_matches_manifest(self):
+        import tomllib
+        package = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        component = json.loads((ROOT / "config/component.json").read_text())
+        self.assertEqual(package["version"], component["version"])
+        self.assertEqual(package["license"]["text"], component["license_spdx"])
 
     def test_missing_file_fails_closed(self):
         (self.repo / "README.md").unlink()
@@ -67,7 +76,8 @@ class ContractTests(unittest.TestCase):
 
     def test_state_mismatch_fails_closed(self):
         p = self.repo / "PROJECT_STATE.yaml"
-        p.write_text(p.read_text().replace("source_version: 0.1.0", "source_version: 9.9.9"))
+        version = json.loads((self.repo / "config/component.json").read_text())["version"]
+        p.write_text(p.read_text().replace(f"source_version: {version}", f"source_version: {version}-mismatch"))
         self.assertIn("STATE: source_version mismatch", check(self.repo))
 
     def test_path_escape_is_not_accepted(self):

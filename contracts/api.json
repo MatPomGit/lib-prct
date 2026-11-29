@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
   "name": "lib_prct",
-  "api_version": "0.1.0",
+  "api_version": "0.2.0",
   "stability": "experimental",
   "public_entrypoints": [
     "Frame",
     "FrameQuality",
     "measure_quality",
-    "pair_frames"
+    "pair_frames",
+    "CameraIntrinsics"
   ],
   "serialization_contracts": [
     "Frame: row-major values, RGB interleaved, explicit timestamp_ns, clock_id, sensor_id, modality and unit"
