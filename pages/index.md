@@ -1,3 +1,3 @@
-# Biblioteka
+# PRCT - Robot Perception Library
 
-Informacje o bibliotece zostaną udostępnione po zatwierdzeniu materiałów do publikacji.
+Biblioteka referencyjna do pracy z ramkami RGB, głębi i LWIR. Wersja rozwojowa; bez potwierdzonej walidacji sprzętowej.

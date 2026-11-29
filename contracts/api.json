@@ -1,11 +1,20 @@
 {
   "schema_version": 1,
-  "name": "REPLACE_PACKAGE_ID",
+  "name": "lib_prct",
   "api_version": "0.1.0",
   "stability": "experimental",
-  "public_entrypoints": [],
-  "serialization_contracts": [],
+  "public_entrypoints": [
+    "Frame",
+    "FrameQuality",
+    "measure_quality",
+    "pair_frames"
+  ],
+  "serialization_contracts": [
+    "Frame: row-major values, RGB interleaved, explicit timestamp_ns, clock_id, sensor_id, modality and unit"
+  ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",
-  "runtime_requirements": []
+  "runtime_requirements": [
+    "Python >=3.11; standard library only"
+  ]
 }

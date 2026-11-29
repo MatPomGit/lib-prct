@@ -1,5 +1,3 @@
 # Instalacja
 
-Uzupełnij **po** wdrożeniu konkretnego stosu technologicznego. Opisz wymagania systemu, instrukcję środowiska izolowanego, sposób użycia stabilnego wydania i sprawdzenie checksum.
-Przykłady mają używać przypiętej wersji, tagu lub SHA, nie przypadkowego HEAD.
-Zależności nie są instalowane automatycznie podczas walidacji szablonu.
+Python 3.11 lub nowszy. `python -m pip install -e .` w izolowanym środowisku. Kod referencyjny nie wymaga pakietów runtime. Nie opublikowano dystrybucji.
