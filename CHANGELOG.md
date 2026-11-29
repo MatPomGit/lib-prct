@@ -9,3 +9,8 @@
 ## 0.1.0 (2026-11-29)
 
 - Pierwsze niezależne API ramek, jakości i parowania czasowego oraz testy syntetyczne.
+
+## 0.2.0 (2026-11-29)
+
+- Prosty model kamery otworkowej, projekcja i deprojekcja głębi osiowej.
+- Apache-2.0 dla kodu własnego; testy spójności wersji bez stałej wersji wydania.

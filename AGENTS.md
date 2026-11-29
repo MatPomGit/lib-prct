@@ -46,3 +46,7 @@ Wydanie wymaga rzeczywistych testów clean-install, audytu zależności przechod
 Prywatne repozytorium **nie gwarantuje prywatnej witryny**. Zweryfikuj ustawienia Pages, rzeczywistą widoczność, wyjściowy HTML, grafikę i metadane. Nie wybieraj `Deploy from a branch` z `main:/docs` ani root. Publikacja wymaga odrębnej zgody; brak automatycznego deploymentu na merge.
 
 `ARCHITECTURE.md` zawiera kanoniczny przegląd, `docs/architecture/` faktyczne szczegóły, `docs/adr/` decyzje, `SECURITY.md` kanał zgłoszeń, a `GOVERNANCE.md` odpowiedzialność. Dokumenty aktualizuj wraz z wdrożonym kodem; przestrzegaj [standardu i limitów](docs/documentation.md) przez `python scripts/validate_documentation.py`. Nie wpisuj planów jako dowodów wykonania.
+
+## KISS i wersjonowanie
+
+Preferuj najmniejsze użyteczne API, czytelne nazwy, bezpośrednie funkcje i domyślne ustawienia. Nie dodawaj frameworków, warstw abstrakcji ani zależności bez mierzalnej potrzeby. SemVer jest obowiązkowy; testy odczytują bieżącą wersję z metadanych i sprawdzają format, spójność lub zachowanie, nigdy nie wymagają konkretnej wersji wydania. Stałe wersje w izolowanych negatywnych fixture i przypięte zależności reprodukcyjne są dopuszczalne. Nie zmieniaj historycznych snapshotów.

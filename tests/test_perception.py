@@ -30,3 +30,19 @@ class PerceptionTests(unittest.TestCase):
     def test_rgb_and_lwir(self):
         self.assertEqual(measure_quality(Frame("rgb","sim",0,"rgb",1,1,"uint8",(0,128,255))).valid_fraction,1)
         self.assertEqual(measure_quality(Frame("thermal","sim",0,"lwir",2,1,"K",(0,300))).mean,300)
+
+class CameraTests(unittest.TestCase):
+    def test_round_trip(self):
+        from lib_prct import CameraIntrinsics
+        camera = CameraIntrinsics(400, 500, 320, 240)
+        point = camera.deproject(420, 290, 2)
+        self.assertEqual(point, (0.5, 0.2, 2))
+        self.assertEqual(camera.project(*point), (420, 290))
+    def test_invalid_depth_and_intrinsics(self):
+        from lib_prct import CameraIntrinsics
+        with self.assertRaises(ValueError):
+            CameraIntrinsics(0, 400, 0, 0)
+        camera = CameraIntrinsics(400, 400, 0, 0)
+        for z in (0, -1, float("nan")):
+            with self.assertRaises(ValueError):
+                camera.deproject(1, 2, z)
